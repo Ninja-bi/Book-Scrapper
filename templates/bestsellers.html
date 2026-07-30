@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section" style="padding: 4rem 0 2rem;">
+    <div class="hero-content">
+        <h2>All-Time <span class="gradient-text">Best Sellers.</span></h2>
+        <p>The books our community can't stop reading.</p>
+    </div>
+</section>
+
+<section class="catalog-section">
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            <div class="book-cover-wrapper">
+                <img src="{{ url_for('static', filename=book.image.split('static/')[1]) }}" alt="{{ book.title }}" class="book-cover">
+                <div class="tag">{{ book.tag }}</div>
+                <div class="hover-overlay">
+                    <button class="btn-primary">Add to Cart</button>
+                </div>
+            </div>
+            <div class="book-info">
+                <div class="title-row">
+                    <h4 class="book-title">{{ book.title }}</h4>
+                    <span class="book-price">{{ book.price }}</span>
+                </div>
+                <p class="book-author">{{ book.author }}</p>
+                <div class="meta-row">
+                    <div class="stars">
+                        {% for _ in range(book.rating) %}
+                        <i class="fas fa-star filled"></i>
+                        {% endfor %}
+                        {% for _ in range(5 - book.rating) %}
+                        <i class="far fa-star empty"></i>
+                        {% endfor %}
+                    </div>
+                    <span class="availability {{ 'in-stock' if book.availability == 'In Stock' else 'out-stock' }}">
+                        {{ book.availability }}
+                    </span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
